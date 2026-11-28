@@ -2,7 +2,7 @@ version: '3.8'
 
 services:
   warfarmer-db:
-    image: postgres:16
+    image: postgres:16.16-trixie
     networks:
       - public
     volumes:
@@ -15,6 +15,9 @@ services:
       - WARFARMER_DB_PASSWORD
     deploy:
       replicas: 1
+      placement:
+        constraints:
+          - node.labels.role == worker
       restart_policy:
         condition: on-failure
         delay: 5s
@@ -35,7 +38,7 @@ services:
     secrets:
       - WF_DB_URL
     deploy:
-      replicas: 1
+      replicas: 0
       restart_policy:
         condition: on-failure
         delay: 5s

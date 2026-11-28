@@ -38,7 +38,7 @@ services:
     secrets:
       - WF_DB_URL
     deploy:
-      replicas: 0
+      replicas: 1
       restart_policy:
         condition: on-failure
         delay: 5s
